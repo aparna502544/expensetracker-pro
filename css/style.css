@@ -139,6 +139,15 @@ body {
     line-height: 1.8;
 }
 
+.feature-card {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+}
 #About .row {
     display: flex;
     flex-wrap: wrap;
@@ -182,6 +191,48 @@ body {
     overflow-wrap: break-word;
 }
 
+.modal-content {
+    background-color: white !important;
+    color: #212529 !important;
+}
+
+.modal-title {
+    color: white !important;
+    font-weight: bold;
+}
+
+.modal-body {
+    color: #212529 !important;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.modal-body h5 {
+    color: #0d6efd !important;
+    font-weight: bold;
+    margin-bottom: 12px;
+    margin-top: 15px;
+}
+
+.modal-body p {
+    color: #444 !important;
+}
+.modal-body ul li {
+    color: #333 !important;
+    margin-bottom: 8px;
+}
+
+.modal-body table {
+    color: #212529 !important;
+    background-color: white !important;
+}
+
+.modal-body th {
+    background-color: #e9f2ff !important;
+    color: #0d6efd !important;
+}
+.modal-footer button {
+    color: white !important;
+}
 .img img {
     max-width: 100%;
     height: auto;
@@ -692,6 +743,70 @@ tbody tr:hover {
 
 }
 
+
+.more-features {
+    position: relative;
+    display: inline-block;
+    margin: 20px 0;
+}
+
+.features-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 230px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    z-index: 1000;
+    margin-top: 5px;
+}
+
+.features-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.features-menu button:hover {
+    background: #f1f1f1;
+}
+
+.budget-section {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.budget-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+.budget-section button {
+    padding: 10px 20px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.budget-details {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
 @media screen and (max-width: 360px) {
     .heading {
         font-size: 29px;
@@ -773,6 +888,140 @@ grid-template-columns: 1fr;
 .chart-box {
     padding: 15px;
 }
+
+}
+
+.budget-section {
+    display: none;
+    background: #ffffff;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #0d6efd;
+}
+
+.budget-section h2 {
+    color: #0d6efd;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#currentMonth {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.budget-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.budget-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.budget-form input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.2);
+}
+
+.budget-form button {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.budget-form button:hover {
+    background: #084298;
+}
+
+.budget-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.budget-details div {
+    background: #f8faff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e5eaf5;
+}
+
+.budget-details h5 {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.budget-details h3 {
+    color: #0d6efd;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.budget-section .progress {
+    height: 15px;
+    border-radius: 10px;
+    background: #e9ecef;
+    margin-top: 25px;
+}
+
+.budget-section .progress-bar {
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+
+#budgetMessage {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+
+#budgetHistory {
+    margin-top: 20px;
+}
+
+#budgetHistory div {
+    background: #f8faff;
+    border-radius: 8px;
+}
+
+
+@media (max-width: 768px) {
+
+    .budget-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .budget-details {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-form {
+        flex-direction: column;
+    }
+
+    .budget-form button {
+        width: 100%;
+    }
 
 }
 

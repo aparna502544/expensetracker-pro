@@ -25,7 +25,7 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="list">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#About">About</a>
@@ -91,28 +91,45 @@
                 Track your income, monitor expenses, and stay in control of your budget
                 with an easy-to-use interface.
             </p>
-            <div class="row" style="gap: 8px; margin-top: 100px; padding-left: 20px;">
-                <div class="card">
-                    <h1>💰</h1>
-                    <h4>Track Income</h4>
-                    <p>Add and manage all your income records easily.</p>
-                </div>
-                <div class="card">
-                    <h1>💸</h1>
-                    <h4>Track Expenses</h4>
-                    <p>Keep your daily expenses organized in one place.</p>
-                </div>
-                <div class="card">
-                    <h1>📊</h1>
-                    <h4>Balance Summary</h4>
-                    <p>View your total income, expense and balance instantly.</p>
-                </div>
-                <div class="card">
-                    <h1>💾</h1>
-                    <h4>Secure Storage</h4>
-                    <p>Your transaction data is safely stored using LocalStorage.</p>
-                </div>
-            </div>
+<div class="row" style="gap: 8px; margin-top: 100px; padding-left: 20px;">
+
+    <div class="card feature-card"
+        data-title="Track Income 💰"
+        data-description="You can easily add and manage your income records. Enter your salary or any other income source and track all your earnings in one place.">
+        
+        <h1>💰</h1>
+        <h4>Track Income</h4>
+        <p>Add and manage all your income records easily.</p>
+    </div>
+
+    <div class="card feature-card"
+        data-title="Track Expenses 💸"
+        data-description="You can record your daily expenses by entering the amount, description, category and date. You can also edit and delete your expense records whenever needed.">
+        
+        <h1>💸</h1>
+        <h4>Track Expenses</h4>
+        <p>Keep your daily expenses organized in one place.</p>
+    </div>
+
+    <div class="card feature-card"
+        data-title="Balance Summary 📊"
+        data-description="View your total income, total expenses and available balance instantly. The balance is automatically calculated based on your transactions.">
+        
+        <h1>📊</h1>
+        <h4>Balance Summary</h4>
+        <p>View your total income, expense and balance instantly.</p>
+    </div>
+
+    <div class="card feature-card"
+        data-title="Secure Storage 💾"
+        data-description="Your transaction details are stored in browser LocalStorage. This helps you keep your records even after refreshing the page.">
+        
+        <h1>💾</h1>
+        <h4>Secure Storage</h4>
+        <p>Your transaction data is stored using LocalStorage.</p>
+    </div>
+
+</div>
             <div class="row" style="margin-top: 30px;">
                 <p class="text-center" style="color: grey;">
                     ✔ Easy to Use |
@@ -124,6 +141,43 @@
             </div>
         </div>
     </section>
+
+<div class="modal fade" id="featureModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+
+                <h5 class="modal-title" id="modalTitle"></h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="modalDescription"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-primary"
+                    data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
     <section>
         <div class="container" id="contact" style="padding-top: 80px;">

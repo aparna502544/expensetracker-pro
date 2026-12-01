@@ -131,7 +131,90 @@
                 <tbody id="tableBody">
                 </tbody>
             </table>
-        </div>  
+        </div> 
+        
+      <div class="more-features">
+
+    <button
+        type="button"
+        id="moreFeaturesBtn"
+        class="btn btn-primary"
+    >
+        More Features ▼
+    </button>
+
+    <div id="featuresMenu" class="features-menu">
+
+        <button type="button" id="budgetOption">
+            💰 Budget Management
+        </button>
+
+    </div>
+
+</div>  
+
+<div id="budgetSection" class="budget-section">
+
+    <h2>Monthly Budget Management</h2>
+
+    <h5 id="currentMonth"></h5>
+
+    <div class="budget-form">
+
+        <input
+            type="number"
+            id="budgetAmount"
+            placeholder="Enter monthly budget"
+        >
+
+        <button type="button" id="saveBudget">
+            Save Budget
+        </button>
+
+    </div>
+
+    <div class="budget-details">
+
+        <div>
+            <h5>Monthly Budget</h5>
+            <h3>₹<span id="totalBudget">0</span></h3>
+        </div>
+
+        <div>
+            <h5>Total Income</h5>
+            <h3>₹<span id="budgetIncome">0</span></h3>
+        </div>
+
+        <div>
+            <h5>Monthly Expense</h5>
+            <h3>₹<span id="budgetExpense">0</span></h3>
+        </div>
+
+        <div>
+            <h5>Remaining Budget</h5>
+            <h3>₹<span id="remainingBudget">0</span></h3>
+        </div>
+
+    </div>
+
+    <div class="progress mt-3">
+        <div
+            id="budgetProgress"
+            class="progress-bar bg-success"
+            style="width: 0%">
+        </div>
+    </div>
+
+    <p id="budgetMessage" class="mt-3"></p>
+
+    <hr>
+
+    <h4>Previous Month History</h4>
+
+    <div id="budgetHistory"></div>
+
+</div>
+
 
         <div class="charts-section">
         <div class="chart-box">

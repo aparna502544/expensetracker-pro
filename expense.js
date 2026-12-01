@@ -6,6 +6,9 @@ let loggedInUser = JSON.parse(
 if (!loggedInUser) {
     window.location.href = "index.html";
 }
+let budgetKey = "budget_" + loggedInUser.email;
+
+let budget = Number(localStorage.getItem(budgetKey)) || 0;
 
 let storageKey = "transactions_" + loggedInUser.email;
 
@@ -25,6 +28,16 @@ const tableBody = document.getElementById("tableBody");
 
 const search = document.getElementById("search");
 const filter = document.getElementById("filter");
+
+let moreFeaturesBtn = document.getElementById("moreFeaturesBtn");
+
+let featuresMenu = document.getElementById("featuresMenu");
+
+let budgetOption = document.getElementById("budgetOption");
+
+let reportOption = document.getElementById("reportOption");
+
+let budgetSection = document.getElementById("budgetSection");
 
 let transactions =
     JSON.parse(localStorage.getItem(storageKey)) || [];
@@ -64,6 +77,9 @@ expenseForm.addEventListener("submit", function (e) {
     showData();
     updateSummary();
     updateCharts();
+    updateBudget();
+
+    showBudgetHistory();
     expenseForm.reset();
 });
 
@@ -123,6 +139,9 @@ function deleteData(index) {
     showData();
     updateSummary();
     updateCharts();
+    updateBudget();
+
+    showBudgetHistory();
 }
 
 function editData(index) {
@@ -288,6 +307,151 @@ if (pieCanvas) {
     });
 }
 }
+
+moreFeaturesBtn.addEventListener("click", function () {
+
+    if (featuresMenu.style.display === "block") {
+
+        featuresMenu.style.display = "none";
+
+    } else {
+
+        featuresMenu.style.display = "block";
+
+    }
+
+});
+
+budgetOption.addEventListener("click", function () {
+
+    budgetSection.style.display = "block";
+
+    featuresMenu.style.display = "none";
+
+    budgetSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+let today = new Date();
+
+let currentMonthKey = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0");
+
+document.getElementById("currentMonth").innerText =
+    today.toLocaleString("en-US", {
+        month: "long",
+        year: "numeric"
+    });
+
+let budgetInput = document.getElementById("budgetAmount");
+
+let saveBudgetBtn = document.getElementById("saveBudget");
+
+saveBudgetBtn.addEventListener("click", function () {
+
+    let amount = Number(budgetInput.value);
+
+    if (amount <= 0) {
+        alert("Please enter a valid budget");
+        return;
+    }
+
+    budget = amount;
+
+    localStorage.setItem(budgetKey, budget);
+
+    alert("Budget saved successfully!");
+
+    budgetInput.value = "";
+
+    updateBudget();
+
+});
+function updateBudget() {
+
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(function (transaction) {
+
+        if (transaction.date.slice(0, 7) === currentMonthKey) {
+
+            if (transaction.type === "income") {
+
+                income += Number(transaction.amount);
+
+            }
+
+            else if (transaction.type === "expense") {
+
+                expense += Number(transaction.amount);
+
+            }
+
+        }
+
+    });
+
+    let remaining = budget - expense;
+
+    document.getElementById("totalBudget").innerText = budget;
+
+    document.getElementById("budgetIncome").innerText = income;
+
+    document.getElementById("budgetExpense").innerText = expense;
+
+    document.getElementById("remainingBudget").innerText = remaining;
+
+    let percentage = budget > 0 ? (expense / budget) * 100 : 0;
+
+    document.getElementById("budgetProgress").style.width =
+        Math.min(percentage, 100) + "%";
+
+    document.getElementById("budgetProgress").innerText =
+        Math.round(percentage) + "%";
+
+    document.getElementById("budgetMessage").innerText =
+        remaining < 0
+            ? "Warning! Monthly budget exceeded!"
+            : "You are within your monthly budget.";
+
+}
+function showBudgetHistory() {
+
+    let history = document.getElementById("budgetHistory");
+
+    history.innerHTML = "";
+
+    for (let key in localStorage) {
+
+        if (key.startsWith("monthlyBudget_" + loggedInUser.email + "_")) {
+
+            let month = key.split("_").pop();
+
+            if (month !== currentMonthKey) {
+
+                let amount = localStorage.getItem(key);
+
+                history.innerHTML += `
+                    <div class="border p-3 mb-2">
+                        <h5>${month}</h5>
+                        <p>Budget: ₹${amount}</p>
+                    </div>
+                `;
+
+            }
+
+        }
+
+    }
+
+}
+updateBudget();
+
+showBudgetHistory();
 
 let logoutBtn = document.getElementById("logoutBtn");
 
